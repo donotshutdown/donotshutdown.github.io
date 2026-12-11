@@ -52,3 +52,6 @@ footer a { color: var(--dim); }
 @media (min-width: 640px) { .shots { grid-template-columns: 1fr 1fr; } }
 .shots img, video { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); }
 @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 8px; } }
+
+/* .button display değeri hidden özniteliğini ezmesin */
+[hidden] { display: none !important; }
