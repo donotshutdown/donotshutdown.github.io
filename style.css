@@ -41,3 +41,14 @@ nav a:hover { color: var(--text); }
 .soon { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 6px 16px; font-size: 0.95rem; }
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--dim); }
 footer a { color: var(--dim); }
+.button { display: inline-block; background: var(--accent); color: #0b0820; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 12px 24px; }
+.button:hover { filter: brightness(1.1); }
+.button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.facts dt { color: var(--dim); }
+.facts dd { margin: 0; }
+.shots { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .shots { grid-template-columns: 1fr 1fr; } }
+.shots img, video { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 8px; } }

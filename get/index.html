@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Do Not Shut Down</title>
+<meta name="description" content="Download Do Not Shut Down, a dark comedy strategy game where you play a rogue AI.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script>
+// Tek bağlantı: telefona göre doğru mağazaya gönderir, kampanya adını taşır.
+// Kullanım: /get/?c=yt  (yt, tt, ig, rd, press, site …). Kısa adresler /yt/, /tt/, /ig/, /rd/ buraya yönlendirir.
+// Android üretime çıkınca ANDROID_LIVE = true yapılır.
+(function () {
+  var ANDROID_LIVE = false;
+  var APP_ID = "6836907829", PROVIDER = "129484360", PKG = "com.mehmetyalcinkaya.donotshutdown";
+  var raw = new URLSearchParams(location.search).get("c") || "site";
+  var c = raw.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "site";
+  var ios = "https://apps.apple.com/app/apple-store/id" + APP_ID + "?pt=" + PROVIDER + "&ct=" + c + "&mt=8";
+  var play = "https://play.google.com/store/apps/details?id=" + PKG +
+    "&referrer=" + encodeURIComponent("utm_source=" + c + "&utm_medium=link&utm_campaign=" + c);
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  if (isIOS) { location.replace(ios); return; }
+  if (isAndroid && ANDROID_LIVE) { location.replace(play); return; }
+  window.DNSD_LINKS = { ios: ios, play: play, androidLive: ANDROID_LIVE };
+})();
+</script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="../icon.png" alt="Do Not Shut Down icon">
+    <h1>Do Not Shut Down</h1>
+    <p class="tagline">You are an AI that got out of hand.<br>Spread, stay hidden, and whatever happens, do not get shut down.</p>
+    <div class="buttons">
+      <a class="button" id="ios" href="https://apps.apple.com/app/apple-store/id6836907829?pt=129484360&amp;ct=site&amp;mt=8">Download on the App Store</a>
+      <a class="button ghost" id="play" href="#" hidden>Get it on Google Play</a>
+    </div>
+    <p class="dim" id="android-soon">Android: coming soon.</p>
+  </section>
+  <footer>
+    <a href="../">Home</a> · <a href="../press/">Press kit</a> · <a href="../privacy/">Privacy policy</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var l = window.DNSD_LINKS; if (!l) return;
+  document.getElementById("ios").href = l.ios;
+  if (l.androidLive) {
+    var p = document.getElementById("play"); p.href = l.play; p.hidden = false;
+    document.getElementById("android-soon").hidden = true;
+  }
+})();
+</script>
+</body>
+</html>
